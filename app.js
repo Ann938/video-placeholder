@@ -9,9 +9,9 @@ const r = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
 const sparks = (n) => Array.from({ length: n }, (_, i) => `<span class="sp" style="left:${r(8, 88)}%;top:${r(10, 82)}%;animation-delay:${(i * 0.37).toFixed(2)}s;width:${[12, 16, 24][i % 3]}px;height:${[12, 16, 24][i % 3]}px">${STAR}</span>`).join('');
 
 const VARIANTS = [
-  { n: '02', cls: 'v-shimmer', name: 'Перелив', desc: 'Нежный градиент, по нему проходит блик', html: () => '' },
-  { n: '03', cls: 'v-sparks', name: 'Искры', desc: 'Звёздочки вспыхивают и гаснут в разных местах', html: () => sparks(14) },
-  { n: '05', cls: 'v-dots', name: 'Точки', desc: 'Сетка точек, по ней плавно гуляет световое пятно', html: () => '<span class="tint"></span><span class="grid-d"></span>', dots: true },
+  { n: '01', cls: 'v-shimmer', name: 'Перелив', desc: 'Нежный градиент, по нему проходит блик', html: () => '' },
+  { n: '02', cls: 'v-sparks', name: 'Искры', desc: 'Звёздочки вспыхивают и гаснут в разных местах', html: () => sparks(14) },
+  { n: '03', cls: 'v-dots', name: 'Точки', desc: 'Сетка точек, по ней плавно гуляет световое пятно', html: () => '<span class="tint"></span><span class="grid-d"></span>', dots: true },
 ];
 
 const grid = document.getElementById('grid');

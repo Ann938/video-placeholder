@@ -56,14 +56,14 @@ body[data-fmt="9/16"] .grid{--min:220px}
 @keyframes spin{to{transform:rotate(1turn)}}
 
 
-/* 02 Перелив */
+/* 01 Перелив */
 .v-shimmer .magic{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 30%,var(--surface)),color-mix(in srgb,var(--a2) 30%,var(--surface)) 50%,color-mix(in srgb,var(--a4) 30%,var(--surface)))}
 .v-shimmer .magic::after{content:'';position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,var(--shine) 50%,transparent 60%);animation:sweep 2.2s ease-in-out infinite}
 @keyframes sweep{from{transform:translateX(-35%)}to{transform:translateX(35%)}}
-/* 03 Искры */
+/* 02 Искры */
 .v-sparks .magic{background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--a2) 28%,transparent),transparent 70%)}
 
-/* 05 Точки */
+/* 03 Точки */
 .v-dots .grid-d{position:absolute;inset:0;background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.6px);background-size:12px 12px;-webkit-mask-image:radial-gradient(45% 70% at var(--mx,30%) 50%,#000,transparent);mask-image:radial-gradient(45% 70% at var(--mx,30%) 50%,#000,transparent)}
 .v-dots .tint{position:absolute;inset:0;background:radial-gradient(50% 70% at var(--mx,30%) 50%,color-mix(in srgb,var(--a2) 30%,transparent),transparent)}
 
