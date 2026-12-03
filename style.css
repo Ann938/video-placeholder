@@ -49,50 +49,27 @@ body[data-fmt="9/16"] .grid{--min:220px}
 .stage.video.s-sharp .play{opacity:1;transform:scale(1)}
 
 /* общие детали */
-.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:var(--blobA)}
 .sp{position:absolute;width:16px;height:16px;color:var(--spark);animation:tw 2.4s ease-in-out infinite;opacity:0}
 .sp svg,.star svg{width:100%;height:100%;display:block}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(12%,-10%) scale(1.15)}66%{transform:translate(-10%,8%) scale(.9)}100%{transform:translate(0,0) scale(1)}}
 @keyframes spin{to{transform:rotate(1turn)}}
 
-/* 01 Аура */
-.v-aura .blob{animation:drift 9s ease-in-out infinite}
+
 /* 02 Перелив */
 .v-shimmer .magic{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 30%,var(--surface)),color-mix(in srgb,var(--a2) 30%,var(--surface)) 50%,color-mix(in srgb,var(--a4) 30%,var(--surface)))}
 .v-shimmer .magic::after{content:'';position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,var(--shine) 50%,transparent 60%);animation:sweep 2.2s ease-in-out infinite}
 @keyframes sweep{from{transform:translateX(-35%)}to{transform:translateX(35%)}}
 /* 03 Искры */
 .v-sparks .magic{background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--a2) 28%,transparent),transparent 70%)}
-/* 04 Дыхание */
-.v-breath .glowc{position:absolute;inset:0;background:radial-gradient(45% 55% at 50% 50%,color-mix(in srgb,var(--a2) 55%,transparent),color-mix(in srgb,var(--a1) 25%,transparent) 55%,transparent 80%);animation:pulse 2.4s ease-in-out infinite}
-.v-breath .star{position:absolute;inset:0;margin:auto;width:32px;height:32px;color:var(--spark);animation:pulseStar 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.15);opacity:1}}
-@keyframes pulseStar{0%,100%{transform:scale(.85) rotate(0);opacity:.7}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+
 /* 05 Точки */
 .v-dots .grid-d{position:absolute;inset:0;background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.6px);background-size:12px 12px;-webkit-mask-image:radial-gradient(45% 70% at var(--mx,30%) 50%,#000,transparent);mask-image:radial-gradient(45% 70% at var(--mx,30%) 50%,#000,transparent)}
 .v-dots .tint{position:absolute;inset:0;background:radial-gradient(50% 70% at var(--mx,30%) 50%,color-mix(in srgb,var(--a2) 30%,transparent),transparent)}
-/* 06 Свечение по краю */
-.v-edge .ring{position:absolute;inset:-60%;background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));animation:spin 4s linear infinite;filter:blur(18px)}
-.v-edge .inner{position:absolute;inset:5px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 40px color-mix(in srgb,var(--a2) 35%,transparent)}
-/* 07 Волны */
-.v-waves .band{position:absolute;left:-20%;right:-20%;height:60%;border-radius:50%;filter:blur(30px);opacity:var(--blobA);animation:wave 6s ease-in-out infinite}
-@keyframes wave{0%,100%{transform:translateY(0) skewY(-6deg)}50%{transform:translateY(-18%) skewY(6deg)}}
-/* 08 Пыльца */
-.v-pollen .magic{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--a1) 22%,transparent))}
-.v-pollen .pt{position:absolute;bottom:-10px;border-radius:50%;background:radial-gradient(circle,var(--spark),color-mix(in srgb,var(--c) 70%,transparent) 45%,transparent 70%);animation:rise linear infinite;opacity:0}
-@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(calc(-1 * var(--h,300px)));opacity:0}}
-/* 09 Звезда */
-.v-star .magic{background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--a1) 22%,transparent),transparent 75%)}
-.v-star .star{position:absolute;inset:0;margin:auto;width:32px;height:32px;color:var(--spark);animation:spin 6s linear infinite}
-.v-star .rip{position:absolute;inset:0;margin:auto;width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--a2) 70%,transparent);animation:ripple 2.4s ease-out infinite;opacity:0}
-@keyframes ripple{0%{transform:scale(.6);opacity:.9}100%{transform:scale(5);opacity:0}}
-.v-star .orb{position:absolute;inset:0;margin:auto;width:8px;height:8px;animation:spin 3s linear infinite}
-.v-star .orb::after{content:'';position:absolute;left:40px;top:0;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
-/* 10 Мозаика */
-.v-tiles .magic{display:grid;grid-template-columns:repeat(var(--cols,8),1fr);grid-auto-rows:1fr;gap:4px;padding:4px}
-.v-tiles .tl{border-radius:8px;background:var(--c);animation:flick 2.6s ease-in-out infinite;opacity:.08}
-@keyframes flick{0%,100%{opacity:.08}50%{opacity:.5}}
+
+
+
+
 
 @media (max-width:640px){
   .top{padding:32px 16px 16px}
