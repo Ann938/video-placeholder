@@ -67,15 +67,24 @@ function tilesCols(fmt) {
   }
 }
 
+// выбор темы, формата и результата запоминается между обновлениями страницы
+const KEY = 'vp-settings';
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+function apply(segName, v) {
+  const seg = document.querySelector(`[data-seg="${segName}"]`);
+  seg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.v === v));
+  if (segName === 'theme') document.body.className = v;
+  else if (segName === 'fmt') { document.body.dataset.fmt = v; cards.forEach((c) => c.stage.style.setProperty('--ar', v)); tilesCols(v); }
+  else cards.forEach((c) => c.stage.classList.toggle('video', v === 'video'));
+}
+for (const [k, v] of Object.entries(saved)) if (document.querySelector(`[data-seg="${k}"] [data-v="${v}"]`)) apply(k, v);
 document.querySelectorAll('[data-seg]').forEach((seg) => {
   seg.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    seg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
-    const v = b.dataset.v;
-    if (seg.dataset.seg === 'theme') document.body.className = v;
-    else if (seg.dataset.seg === 'fmt') { document.body.dataset.fmt = v; cards.forEach((c) => c.stage.style.setProperty('--ar', v)); tilesCols(v); }
-    else cards.forEach((c) => c.stage.classList.toggle('video', v === 'video'));
+    apply(seg.dataset.seg, b.dataset.v);
+    saved[seg.dataset.seg] = b.dataset.v;
+    localStorage.setItem(KEY, JSON.stringify(saved));
   });
 });
 document.querySelector('[data-restart-all]').onclick = () => cards.forEach((c, i) => { c.timers.forEach(clearTimeout); setState(c, ''); c.timers = [setTimeout(() => run(c), i * 250)]; });
