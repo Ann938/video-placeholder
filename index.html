@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заглушка для видео — 10 вариантов</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <h1>Заглушка для видео</h1>
+  <p class="sub">10 вариантов анимации на время генерации. Цикл: генерация → проявление результата.</p>
+  <div class="ctrls">
+    <div class="seg" data-seg="fmt">
+      <span class="lbl">Формат</span>
+      <button data-v="16/9" class="on">16:9</button><button data-v="1/1">1:1</button><button data-v="9/16">9:16</button>
+    </div>
+    <div class="seg" data-seg="mode">
+      <span class="lbl">Результат</span>
+      <button data-v="video" class="on">Видео</button><button data-v="photo">Фото</button>
+    </div>
+    <button class="all" data-restart-all>Запустить все заново</button>
+  </div>
+</header>
+<main class="grid" id="grid"></main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+</svg>
+<script src="app.js?v=1"></script>
+</body>
+</html>
