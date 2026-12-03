@@ -1,66 +1,103 @@
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#0B0E26;color:#E8EAFF;font-family:'Golos Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
+/* темы — цвета из прототипа чатов */
+.dark{--page:#0B0E26;--card:#10132E;--line:#1B214C;--surface:#161B45;--stroke:#262C66;--text:#E8EAFF;--muted:#8A90C8;--accent:#8C99FF;--primary:#5060D9;--hover:#1E2357;
+  --a1:#5060D9;--a2:#B26BFF;--a3:#FF7AB8;--a4:#3DD6F5;--spark:#FFFFFF;--blobA:.85;--shine:rgba(255,255,255,.14);--dot:rgba(200,206,255,.55)}
+.light{--page:#EDEFFF;--card:#F7F8FF;--line:#D9DDFF;--surface:#FFFFFF;--stroke:#D9DDFF;--text:#292A2E;--muted:#7A80B8;--accent:#5060D9;--primary:#3D4CBF;--hover:#EDEFFF;
+  --a1:#8C99FF;--a2:#C9A2FF;--a3:#FFB3D4;--a4:#8FE6F8;--spark:#7A86F0;--blobA:.7;--shine:rgba(255,255,255,.75);--dot:rgba(80,96,217,.4)}
+
+html,body{background:var(--page);color:var(--text);font-family:'Golos Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s}
 .top{max-width:1280px;margin:0 auto;padding:48px 24px 24px}
 h1{font-size:32px;line-height:40px;font-weight:600}
-.sub{margin-top:8px;color:#8A90C8;font-size:16px;line-height:24px}
-.ctrls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
-.seg{display:flex;align-items:center;gap:4px;padding:4px;border-radius:16px;background:#14183A;border:1px solid #262C66}
-.seg .lbl{padding:0 8px 0 12px;color:#8A90C8;font-size:14px}
-.seg button{height:32px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;color:#C9CEFF;transition:background .15s}
-.seg button:hover{background:#1E2357}
-.seg button.on{background:#5060D9;color:#fff}
-.all{height:40px;padding:0 16px;border-radius:16px;border:1px solid #262C66;font-size:14px;font-weight:500;color:#8C99FF}
-.all:hover{background:#1E2357}
+.sub{margin-top:8px;color:var(--muted);font-size:16px;line-height:24px}
+.ctrls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:24px}
+.seg{display:flex;align-items:center;gap:4px;padding:4px;border-radius:16px;background:var(--surface);border:1px solid var(--stroke)}
+.seg .lbl{padding:0 8px 0 12px;color:var(--muted);font-size:14px}
+.seg button{height:32px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;transition:background .15s}
+.seg button:hover{background:var(--hover)}
+.seg button.on{background:var(--primary);color:#fff}
+.all{height:40px;padding:0 16px;border-radius:16px;border:1px solid var(--stroke);font-size:14px;font-weight:500;color:var(--accent)}
+.all:hover{background:var(--hover)}
 
-.grid{max-width:1280px;margin:0 auto;padding:8px 24px 64px;display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(var(--min,520px),1fr))}
-body[data-fmt="1/1"] .grid{--min:340px}
-body[data-fmt="9/16"] .grid{--min:240px}
-.card{background:#10132E;border:1px solid #1B214C;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.grid{max-width:1280px;margin:0 auto;padding:8px 24px 64px;display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(var(--min,380px),1fr))}
+body[data-fmt="1/1"] .grid{--min:280px}
+body[data-fmt="9/16"] .grid{--min:220px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px}
 .meta{display:flex;gap:12px;align-items:flex-start;padding:0 4px 4px}
 .meta .txt{flex:1;min-width:0}
 .meta b{display:block;font-size:16px;line-height:24px;font-weight:600}
-.meta b i{font-style:normal;color:#8C99FF;margin-right:6px}
-.meta p{color:#8A90C8;font-size:14px;line-height:20px;margin-top:2px}
-.again{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#8C99FF}
-.again:hover{background:#1E2357}
+.meta b i{font-style:normal;color:var(--accent);margin-right:6px}
+.meta p{color:var(--muted);font-size:14px;line-height:20px;margin-top:2px}
+.again{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--accent)}
+.again:hover{background:var(--hover)}
 .again svg{width:16px;height:16px}
 
-/* сцена */
-.stage{position:relative;width:100%;aspect-ratio:var(--ar,16/9);border-radius:16px;overflow:hidden;background:#0B0E26;isolation:isolate;--rp:0;--o:1;--fl:0}
-.stage canvas.fx{position:absolute;inset:0;width:100%;height:100%;display:block}
-.resw{position:absolute;inset:0;opacity:var(--o);z-index:2;pointer-events:none}
-.res{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 4s ease-out}
-.stage.done .res{transform:scale(1)}
-.stage.video.done .res{animation:kb 6s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
-.play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(31,32,33,.5);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s;z-index:4;pointer-events:none}
+/* ---------- сцена: магия → размытый кадр → чёткий кадр ---------- */
+.stage{position:relative;width:100%;aspect-ratio:var(--ar,16/9);border-radius:16px;overflow:hidden;background:var(--surface);isolation:isolate}
+.magic{position:absolute;inset:0;transition:opacity .9s ease}
+.stage.s-blur .magic{opacity:.35}
+.stage.s-sharp .magic,.stage.s-out .magic{opacity:0}
+.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(28px) saturate(1.3);transform:scale(1.08);z-index:2;
+  transition:opacity 1s ease,filter .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.stage.s-blur .frame{opacity:.9;animation:breathe 1.6s ease-in-out infinite}
+.stage.s-sharp .frame{opacity:1;filter:blur(0) saturate(1);transform:scale(1)}
+.stage.s-out .frame{opacity:0;filter:blur(0);transform:scale(1);transition:opacity .5s}
+@keyframes breathe{0%,100%{filter:blur(28px) saturate(1.3)}50%{filter:blur(20px) saturate(1.4)}}
+.play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(31,32,33,.5);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;opacity:0;transform:scale(.85);transition:opacity .4s .3s,transform .4s .3s;z-index:3}
 .play svg{width:24px;height:24px;margin-left:3px}
-.stage.video.done .play{opacity:calc(var(--o));transform:scale(1)}
-.flash{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff 0%,rgba(255,255,255,.85) 30%,rgba(178,107,255,.4) 60%,transparent 80%);opacity:var(--fl)}
+.stage.video.s-sharp .play{opacity:1;transform:scale(1)}
 
-/* способы проявления результата */
-.r-blur .res{opacity:min(1,calc(var(--rp)*2));filter:blur(calc((1 - var(--rp))*32px)) saturate(calc(1 + (1 - var(--rp))*.6))}
-.r-circle .res{clip-path:circle(calc(var(--rp)*78%) at 50% 50%);filter:blur(calc((1 - var(--rp))*10px))}
-.r-sweep .res{-webkit-mask-image:linear-gradient(115deg,#000 calc(var(--rp)*130% - 30%),transparent calc(var(--rp)*130%));mask-image:linear-gradient(115deg,#000 calc(var(--rp)*130% - 30%),transparent calc(var(--rp)*130%))}
-.r-dots .res{-webkit-mask-image:radial-gradient(circle,#000 calc(var(--rp)*17px),transparent calc(var(--rp)*18px));mask-image:radial-gradient(circle,#000 calc(var(--rp)*17px),transparent calc(var(--rp)*18px));-webkit-mask-size:22px 22px;mask-size:22px 22px}
-.r-ink .res{-webkit-mask-image:radial-gradient(circle at 28% 38%,#000 calc(var(--rp)*70%),transparent calc(var(--rp)*88%)),radial-gradient(circle at 74% 66%,#000 calc(var(--rp)*64%),transparent calc(var(--rp)*82%)),radial-gradient(circle at 62% 20%,#000 calc(var(--rp)*40%),transparent calc(var(--rp)*54%));mask-image:radial-gradient(circle at 28% 38%,#000 calc(var(--rp)*70%),transparent calc(var(--rp)*88%)),radial-gradient(circle at 74% 66%,#000 calc(var(--rp)*64%),transparent calc(var(--rp)*82%)),radial-gradient(circle at 62% 20%,#000 calc(var(--rp)*40%),transparent calc(var(--rp)*54%));filter:blur(calc((1 - var(--rp))*6px))}
-.r-flash .res{opacity:min(1,calc(var(--rp)*4));filter:blur(calc((1 - var(--rp))*20px)) brightness(calc(1 + (1 - var(--rp))*.8))}
-.r-holo .resw{-webkit-mask-image:linear-gradient(160deg,#000 calc(var(--rp)*130% - 30%),transparent calc(var(--rp)*130%));mask-image:linear-gradient(160deg,#000 calc(var(--rp)*130% - 30%),transparent calc(var(--rp)*130%))}
-.r-holo .resw::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#3DD6F5,#B26BFF 30%,#FF7AB8 55%,#5060D9 80%,#3DD6F5);mix-blend-mode:color-dodge;opacity:calc((1 - var(--rp))*.9)}
+/* общие детали */
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:var(--blobA)}
+.sp{position:absolute;width:16px;height:16px;color:var(--spark);animation:tw 2.4s ease-in-out infinite;opacity:0}
+.sp svg,.star svg{width:100%;height:100%;display:block}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(12%,-10%) scale(1.15)}66%{transform:translate(-10%,8%) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+@keyframes spin{to{transform:rotate(1turn)}}
 
-/* жидкое стекло (DOM + goo) */
-.goo{position:absolute;inset:0;filter:url(#goo)}
-.goo span{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
-.gloss{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.18),transparent 50%),radial-gradient(80% 60% at 80% 100%,rgba(61,214,245,.16),transparent 60%)}
-.gloss::after{content:'';position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);animation:sheen 3.2s ease-in-out infinite}
-@keyframes sheen{from{transform:translateX(-40%)}to{transform:translateX(40%)}}
+/* 01 Аура */
+.v-aura .blob{animation:drift 9s ease-in-out infinite}
+/* 02 Перелив */
+.v-shimmer .magic{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 30%,var(--surface)),color-mix(in srgb,var(--a2) 30%,var(--surface)) 50%,color-mix(in srgb,var(--a4) 30%,var(--surface)))}
+.v-shimmer .magic::after{content:'';position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,var(--shine) 50%,transparent 60%);animation:sweep 2.2s ease-in-out infinite}
+@keyframes sweep{from{transform:translateX(-35%)}to{transform:translateX(35%)}}
+/* 03 Искры */
+.v-sparks .magic{background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--a2) 28%,transparent),transparent 70%)}
+/* 04 Дыхание */
+.v-breath .glowc{position:absolute;inset:0;background:radial-gradient(45% 55% at 50% 50%,color-mix(in srgb,var(--a2) 55%,transparent),color-mix(in srgb,var(--a1) 25%,transparent) 55%,transparent 80%);animation:pulse 2.4s ease-in-out infinite}
+.v-breath .star{position:absolute;inset:0;margin:auto;width:32px;height:32px;color:var(--spark);animation:pulseStar 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+@keyframes pulseStar{0%,100%{transform:scale(.85) rotate(0);opacity:.7}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+/* 05 Точки */
+.v-dots .grid-d{position:absolute;inset:0;background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.6px);background-size:12px 12px;-webkit-mask-image:radial-gradient(45% 70% at var(--mx,30%) 50%,#000,transparent);mask-image:radial-gradient(45% 70% at var(--mx,30%) 50%,#000,transparent)}
+.v-dots .tint{position:absolute;inset:0;background:radial-gradient(50% 70% at var(--mx,30%) 50%,color-mix(in srgb,var(--a2) 30%,transparent),transparent)}
+/* 06 Свечение по краю */
+.v-edge .ring{position:absolute;inset:-60%;background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));animation:spin 4s linear infinite;filter:blur(18px)}
+.v-edge .inner{position:absolute;inset:5px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 40px color-mix(in srgb,var(--a2) 35%,transparent)}
+/* 07 Волны */
+.v-waves .band{position:absolute;left:-20%;right:-20%;height:60%;border-radius:50%;filter:blur(30px);opacity:var(--blobA);animation:wave 6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateY(0) skewY(-6deg)}50%{transform:translateY(-18%) skewY(6deg)}}
+/* 08 Пыльца */
+.v-pollen .magic{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--a1) 22%,transparent))}
+.v-pollen .pt{position:absolute;bottom:-10px;border-radius:50%;background:radial-gradient(circle,var(--spark),color-mix(in srgb,var(--c) 70%,transparent) 45%,transparent 70%);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(calc(-1 * var(--h,300px)));opacity:0}}
+/* 09 Звезда */
+.v-star .magic{background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--a1) 22%,transparent),transparent 75%)}
+.v-star .star{position:absolute;inset:0;margin:auto;width:32px;height:32px;color:var(--spark);animation:spin 6s linear infinite}
+.v-star .rip{position:absolute;inset:0;margin:auto;width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--a2) 70%,transparent);animation:ripple 2.4s ease-out infinite;opacity:0}
+@keyframes ripple{0%{transform:scale(.6);opacity:.9}100%{transform:scale(5);opacity:0}}
+.v-star .orb{position:absolute;inset:0;margin:auto;width:8px;height:8px;animation:spin 3s linear infinite}
+.v-star .orb::after{content:'';position:absolute;left:40px;top:0;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+/* 10 Мозаика */
+.v-tiles .magic{display:grid;grid-template-columns:repeat(var(--cols,8),1fr);grid-auto-rows:1fr;gap:4px;padding:4px}
+.v-tiles .tl{border-radius:8px;background:var(--c);animation:flick 2.6s ease-in-out infinite;opacity:.08}
+@keyframes flick{0%,100%{opacity:.08}50%{opacity:.5}}
 
 @media (max-width:640px){
   .top{padding:32px 16px 16px}
   h1{font-size:24px;line-height:32px}
-  .grid{padding:8px 16px 48px;gap:16px;--min:100%!important;grid-template-columns:1fr}
+  .grid{padding:8px 16px 48px;gap:16px;grid-template-columns:1fr}
   body[data-fmt="9/16"] .grid{grid-template-columns:1fr 1fr}
 }
-@media (prefers-reduced-motion:reduce){.gloss::after{animation:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
