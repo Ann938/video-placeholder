@@ -40,13 +40,16 @@ body[data-fmt="9/16"] .grid{--min:220px}
 .magic{position:absolute;inset:0;transition:opacity .9s ease}
 .stage.s-blur .magic{opacity:.35}
 .stage.s-sharp .magic,.stage.s-out .magic{opacity:0}
-.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(28px) saturate(1.3);transform:scale(1.08);z-index:2;
-  transition:opacity 1s ease,filter .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
-.stage.s-blur .frame{opacity:.9;animation:breathe 1.6s ease-in-out infinite}
-.stage.s-sharp .frame{opacity:1;filter:blur(0) saturate(1);transform:scale(1)}
-.stage.s-out .frame{opacity:0;filter:blur(0);transform:scale(1);transition:opacity .5s}
+.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:2}
+/* размытый кадр: появляется и «дышит», пока не проявится чёткий */
+.frame.blurred{filter:blur(28px) saturate(1.3);transform:scale(1.08);transition:opacity 1s ease}
+.stage.s-blur .frame.blurred,.stage.s-sharp .frame.blurred{opacity:.9;animation:breathe 1.6s ease-in-out infinite}
+/* чёткий кадр: проявляется по прозрачности поверх размытого, без скачка */
+.frame.sharp{z-index:3;transform:scale(1.02);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.stage.s-sharp .frame.sharp{opacity:1;transform:scale(1)}
+.stage.s-out .frame{opacity:0;transition:opacity .5s}
 @keyframes breathe{0%,100%{filter:blur(28px) saturate(1.3)}50%{filter:blur(20px) saturate(1.4)}}
-.play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(31,32,33,.5);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;opacity:0;transform:scale(.85);transition:opacity .4s .3s,transform .4s .3s;z-index:3}
+.play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(31,32,33,.5);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;opacity:0;transform:scale(.85);transition:opacity .4s .9s,transform .4s .9s;z-index:4}
 .play svg{width:24px;height:24px;margin-left:3px}
 .stage.video.s-sharp .play{opacity:1;transform:scale(1)}
 

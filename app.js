@@ -1,5 +1,5 @@
 // Заглушка для видео: «магия» → размытый кадр → чёткий кадр. Светлая и тёмная тема.
-const T_MAGIC = 3800, T_BLUR = 1800, T_HOLD = 3200, T_OUT = 600; // мс
+const T_MAGIC = 3800, T_BLUR = 1800, T_HOLD = 3600, T_OUT = 600; // мс
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.4 4.6 2.9 7.6 10 10-7.1 2.4-9.6 5.4-10 10-.4-4.6-2.9-7.6-10-10 7.1-2.4 9.6-5.4 10-10Z"/></svg>';
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>';
 const AGAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>';
@@ -18,7 +18,7 @@ const grid = document.getElementById('grid');
 const cards = VARIANTS.map((v, i) => {
   const card = document.createElement('article');
   card.className = 'card' + (v.chosen ? ' chosen' : '');
-  card.innerHTML = `<div class="stage ${v.cls} video"><div class="magic">${v.html()}</div><img class="frame" src="img/result.jpg" alt=""><span class="play">${PLAY}</span></div>
+  card.innerHTML = `<div class="stage ${v.cls} video"><div class="magic">${v.html()}</div><img class="frame blurred" src="img/result.jpg" alt=""><img class="frame sharp" src="img/result.jpg" alt=""><span class="play">${PLAY}</span></div>
     <div class="meta"><div class="txt"><b><i>${v.n}</i>${v.name}${v.chosen ? '<span class="badge">Выбрали</span>' : ''}</b><p>${v.desc}</p></div><button class="again" title="Запустить заново" aria-label="Запустить заново">${AGAIN}</button></div>`;
   grid.appendChild(card);
   const c = { v, stage: card.querySelector('.stage'), timers: [] };
