@@ -11,15 +11,15 @@ const sparks = (n) => Array.from({ length: n }, (_, i) => `<span class="sp" styl
 const VARIANTS = [
   { n: '01', cls: 'v-shimmer', name: 'Перелив', desc: 'Нежный градиент, по нему проходит блик', html: () => '' },
   { n: '02', cls: 'v-sparks', name: 'Искры', desc: 'Звёздочки вспыхивают и гаснут в разных местах', html: () => sparks(14) },
-  { n: '03', cls: 'v-dots', name: 'Точки', desc: 'Сетка точек, по ней плавно гуляет световое пятно', html: () => '<span class="tint"></span><span class="grid-d"></span>', dots: true },
+  { n: '03', cls: 'v-dots', name: 'Точки', desc: 'Сетка точек, по ней плавно гуляет световое пятно', html: () => '<span class="tint"></span><span class="grid-d"></span>', dots: true, chosen: true },
 ];
 
 const grid = document.getElementById('grid');
 const cards = VARIANTS.map((v, i) => {
   const card = document.createElement('article');
-  card.className = 'card';
+  card.className = 'card' + (v.chosen ? ' chosen' : '');
   card.innerHTML = `<div class="stage ${v.cls} video"><div class="magic">${v.html()}</div><img class="frame" src="img/result.jpg" alt=""><span class="play">${PLAY}</span></div>
-    <div class="meta"><div class="txt"><b><i>${v.n}</i>${v.name}</b><p>${v.desc}</p></div><button class="again" title="Запустить заново" aria-label="Запустить заново">${AGAIN}</button></div>`;
+    <div class="meta"><div class="txt"><b><i>${v.n}</i>${v.name}${v.chosen ? '<span class="badge">Выбрали</span>' : ''}</b><p>${v.desc}</p></div><button class="again" title="Запустить заново" aria-label="Запустить заново">${AGAIN}</button></div>`;
   grid.appendChild(card);
   const c = { v, stage: card.querySelector('.stage'), timers: [] };
   card.querySelector('.again').onclick = () => run(c);

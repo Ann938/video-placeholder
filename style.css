@@ -3,9 +3,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* темы — цвета из прототипа чатов */
 .dark{--page:#0B0E26;--card:#10132E;--line:#1B214C;--surface:#161B45;--stroke:#262C66;--text:#E8EAFF;--muted:#8A90C8;--accent:#8C99FF;--primary:#5060D9;--hover:#1E2357;
-  --a1:#5060D9;--a2:#B26BFF;--a3:#FF7AB8;--a4:#3DD6F5;--spark:#FFFFFF;--blobA:.85;--shine:rgba(255,255,255,.14);--dot:rgba(200,206,255,.55)}
+  --a1:#5060D9;--a2:#B26BFF;--a3:#FF7AB8;--a4:#3DD6F5;--spark:#FFFFFF;--blobA:.85;--shine:rgba(255,255,255,.14);--dot:rgba(200,206,255,.55);--stage:var(--surface);--tintA:30%}
 .light{--page:#EDEFFF;--card:#F7F8FF;--line:#D9DDFF;--surface:#FFFFFF;--stroke:#D9DDFF;--text:#292A2E;--muted:#7A80B8;--accent:#5060D9;--primary:#3D4CBF;--hover:#EDEFFF;
-  --a1:#8C99FF;--a2:#C9A2FF;--a3:#FFB3D4;--a4:#8FE6F8;--spark:#7A86F0;--blobA:.7;--shine:rgba(255,255,255,.75);--dot:rgba(80,96,217,.4)}
+  --a1:#8C99FF;--a2:#C9A2FF;--a3:#FFB3D4;--a4:#8FE6F8;--spark:#7A86F0;--blobA:.7;--shine:rgba(255,255,255,.75);--dot:rgba(80,96,217,.6);--stage:#EDEFFF;--tintA:40%}
 
 html,body{background:var(--page);color:var(--text);font-family:'Golos Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s}
 .top{max-width:1280px;margin:0 auto;padding:48px 24px 24px}
@@ -29,12 +29,14 @@ body[data-fmt="9/16"] .grid{--min:220px}
 .meta b{display:block;font-size:16px;line-height:24px;font-weight:600}
 .meta b i{font-style:normal;color:var(--accent);margin-right:6px}
 .meta p{color:var(--muted);font-size:14px;line-height:20px;margin-top:2px}
+.card.chosen{border:2px solid var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 18%,transparent)}
+.badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:10px;background:var(--primary);color:#fff;font-size:12px;line-height:20px;font-weight:500;vertical-align:2px}
 .again{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--accent)}
 .again:hover{background:var(--hover)}
 .again svg{width:16px;height:16px}
 
 /* ---------- сцена: магия → размытый кадр → чёткий кадр ---------- */
-.stage{position:relative;width:100%;aspect-ratio:var(--ar,16/9);border-radius:16px;overflow:hidden;background:var(--surface);isolation:isolate}
+.stage{position:relative;width:100%;aspect-ratio:var(--ar,16/9);border-radius:16px;overflow:hidden;background:var(--stage);isolation:isolate}
 .magic{position:absolute;inset:0;transition:opacity .9s ease}
 .stage.s-blur .magic{opacity:.35}
 .stage.s-sharp .magic,.stage.s-out .magic{opacity:0}
@@ -65,7 +67,7 @@ body[data-fmt="9/16"] .grid{--min:220px}
 
 /* 03 Точки */
 .v-dots .grid-d{position:absolute;inset:0;background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.6px);background-size:12px 12px;-webkit-mask-image:radial-gradient(45% 70% at var(--mx,30%) 50%,#000,transparent);mask-image:radial-gradient(45% 70% at var(--mx,30%) 50%,#000,transparent)}
-.v-dots .tint{position:absolute;inset:0;background:radial-gradient(50% 70% at var(--mx,30%) 50%,color-mix(in srgb,var(--a2) 30%,transparent),transparent)}
+.v-dots .tint{position:absolute;inset:0;background:radial-gradient(50% 70% at var(--mx,30%) 50%,color-mix(in srgb,var(--a2) var(--tintA),transparent),transparent)}
 
 
 
